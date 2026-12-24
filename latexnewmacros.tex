@@ -1,0 +1,917 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              macros and packages
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% special macros
+
+% \downvdashnormal
+% \downvdash
+%
+% this is an alternative to \downvdash = glyph 219 in the MnSymbolA font table
+% normal text size
+\newcommand{\downvdashnormal}{{\mathbin{\rotatebox[origin=c]{180}{$\perp$}}}}
+% first level sub or superscript text size
+\newcommand{\downvdash}{{\scriptsize\mathbin{\rotatebox[origin=c]{180}{$\perp$}}}}
+
+% COMMENT Guillemin-Pollack transversality symbol alternative to \pitchfork
+% COMMENT https://tex.stackexchange.com/questions/134863/command-for-transverse-and-not-pitchfork-as-used-in-guillemin-and-pollack
+\newcommand{\transv}{\mathrel{\text{\tpitchfork}}}
+\makeatletter
+\newcommand{\tpitchfork}{%
+  \vbox{
+    \baselineskip\z@skip
+    \lineskip-.52ex
+    \lineskiplimit\maxdimen
+    \m@th
+    \ialign{##\crcr\hidewidth\smash{$-$}\hidewidth\crcr$\pitchfork$\crcr}
+  }%
+}
+\makeatother
+
+% \widecheck
+%
+%% code from mathabx.sty and mathabx.dcl
+\DeclareFontFamily{U}{mathx}{\hyphenchar\font45}
+\DeclareFontShape{U}{mathx}{m}{n}{
+      <5> <6> <7> <8> <9> <10>
+      <10.95> <12> <14.4> <17.28> <20.74> <24.88>
+      mathx10
+      }{}
+\DeclareSymbolFont{mathx}{U}{mathx}{m}{n}
+\DeclareFontSubstitution{U}{mathx}{m}{n}
+\DeclareMathAccent{\widecheck}{0}{mathx}{"71}
+\DeclareMathAccent{\wideparen}{0}{mathx}{"75}
+\def\cs#1{\texttt{\char`\\#1}}
+
+
+%time stamp macro
+\newcount\hh
+\newcount\mm
+\mm=\time
+\hh=\time
+\divide\hh by 60
+\divide\mm by 60
+\multiply\mm by 60
+\mm=-\mm
+\advance\mm by \time
+\def\hhmm{\number\hh:\ifnum\mm<10{}0\fi\number\mm}
+
+%\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+% How do I refer to the same footnote more than once in LaTeX?
+% http://anthony.liekens.net/index.php/LaTeX/MultipleFootnoteReferences
+%
+\newcommand{\footnoteremember}[2]{
+\footnote{#2}
+\newcounter{#1}
+\setcounter{#1}{\value{footnote}}
+}
+\newcommand{\footnoterecall}[1]{
+\footnotemark[\value{#1}]
+}
+
+%new marginpar command
+\setlength{\marginparwidth}{1.0in}
+\let\oldmarginpar\marginpar
+\renewcommand\marginpar[1]{\-\oldmarginpar[\raggedleft\footnotesize #1]%
+{\raggedright\footnotesize #1}}
+
+%redefined LaTeX symbols
+
+%\renewcommand\emptyset{\varnothing}
+
+%arrows
+
+\newcommand\embed{\hookrightarrow}
+\newcommand\lra{\longrightarrow}
+\newcommand\ot{\lefttarrow}
+\newcommand\oot{\longlefttarrow}
+\newcommand\too{\longrightarrow}
+\newcommand\mapstoo{\longmapsto}
+\newcommand{\isorightarrow}{\xrightarrow{
+		\,\smash{\raisebox{-0.5ex}{\ensuremath{\sim}}}\,}}
+
+%bar-over symbols
+
+\newcommand\barA{{\bar A}}
+\newcommand\barb{{\bar b}}
+\newcommand\barbe{{\bar\beta}}
+\newcommand\barB{{\bar{B}}}
+\newcommand\barsB{{\bar{\mathcal{B}}}}
+\newcommand\barc{{{\bar c}}}
+\newcommand\barcov{{\overline{\nabla}}}
+\newcommand\barcp{{\overline{\mathbb{C}\mathbb{P}}}}
+\newcommand\bare{{\bar e}}
+\newcommand\barE{{\bar E}}
+\newcommand\barsE{{\overline{\mathcal{E}}}}
+\newcommand\barF{{\bar F}}
+\newcommand\barFr{{\overline {\operatorname{Fr}}}}
+\newcommand\barg{{\bar g}}
+\newcommand\barga{{\bar\gamma}}
+\newcommand\barGa{{\bar\Gamma}}
+\newcommand\barGl{{\bar{\textrm{Gl}}}}
+\newcommand\barm{{\bar{m}}}
+\newcommand\barM{{\bar{M}}}
+\newcommand\barcM{{}^\circ{\bar{M}}}
+\newcommand\barJ{{\overline{J}}}
+\newcommand\barK{{\overline{K}}}
+\newcommand\barmu{{\bar\mu}}
+\newcommand\barnu{{\bar\nu}}
+\newcommand\barsO{{\bar{\mathcal{O}}}}
+\newcommand\barom{{\bar\omega}}
+\newcommand\barOm{{\bar\Omega}}
+\newcommand\barp{{\overline{p}}}
+\newcommand\barP{{\overline{P}}}
+\newcommand\barPhi{{\bar\Phi}}
+\newcommand\barpsi{{\bar\psi}}
+\newcommand\barq{{\overline{q}}}
+\newcommand\barR{{\overline{R}}}
+\newcommand\barrd{{\overline{\partial}}}
+\newcommand\barrho{{\overline{\rho}}}
+\newcommand\barsi{{\bar\si}}
+\newcommand\baru{{\bar u}}
+\newcommand\barU{{\overline{U}}}
+\newcommand\barV{{\bar{V}}}
+\newcommand\barW{{\bar{W}}}
+\newcommand\barx{{\bar x}}
+\newcommand\bary{{\bar y}}
+\newcommand\barxi{{\bar\xi}}
+\newcommand\barz{{\bar z}}
+\newcommand\barZ{{\bar{Z}}}
+
+%bar-under symbols
+
+\newcommand\ubarA{{\underline{A}}}
+\newcommand\ubarCC{{\underline{\mathbb{C}}}}
+\newcommand\ubarP{{\underline{P}}}
+\newcommand\ubarRR{{\underline{\mathbb{R}}}}
+\newcommand\ubaru{{\underline{u}}}
+\newcommand\ubarv{{\underline{v}}}
+\newcommand\ubarfS{{\underline{\mathfrak{S}}}}
+\newcommand\ubarfV{{\underline{\mathfrak{V}}}}
+
+% blackboard bold fonts
+
+\newcommand\AAA{\mathbb{A}}
+\newcommand\BB{\mathbb{B}}
+\newcommand\CC{\mathbb{C}}
+\newcommand\DD{\mathbb{D}}
+\newcommand\EE{\mathbb{E}}
+\newcommand\FF{\mathbb{F}}
+\newcommand\GG{\mathbb{G}}
+\newcommand\HH{\mathbb{H}}
+\newcommand\II{\mathbb{I}}
+\newcommand\JJ{\mathbb{J}}
+\newcommand\KK{\mathbb{K}}
+\newcommand\LL{\mathbb{L}}
+\newcommand\MM{\mathbb{M}}
+\newcommand\NN{\mathbb{N}}
+\newcommand\OO{\mathbb{O}}
+\newcommand\PP{\mathbb{P}}
+\newcommand\QQ{\mathbb{Q}}
+\newcommand\RR{\mathbb{R}}
+\newcommand\SSS{\mathbb{S}}
+\newcommand\TT{\mathbb{T}}
+\newcommand\UU{\mathbb{U}}
+\newcommand\VV{\mathbb{V}}
+\newcommand\WW{\mathbb{W}}
+\newcommand\XX{\mathbb{X}}
+\newcommand\YY{\mathbb{Y}}
+\newcommand\ZZ{\mathbb{Z}}
+
+% calligraphic fonts
+
+\newcommand\cA{{\mathcal{A}}}
+\newcommand\cB{{\mathcal{B}}}
+\newcommand\cC{{\mathcal{C}}}
+\newcommand\cD{{\mathcal{D}}}
+\newcommand\cE{{\mathcal{E}}}
+\newcommand\cF{{\mathcal{F}}}
+\newcommand\cG{{\mathcal{G}}}
+\newcommand\cH{{\mathcal{H}}}
+\newcommand\cI{{\mathcal{I}}}
+\newcommand\cJ{{\mathcal{J}}}
+\newcommand\cK{{\mathcal{K}}}
+\newcommand\cL{{\mathcal{L}}}
+\newcommand\cM{{\mathcal{M}}}
+\newcommand\cN{{\mathcal{N}}}
+\newcommand\cO{{\mathcal{O}}}
+\newcommand\cP{{\mathcal{P}}}
+\newcommand\cQ{{\mathcal{Q}}}
+\newcommand\cR{{\mathcal{R}}}
+\newcommand\cS{{\mathcal{S}}}
+\newcommand\cT{{\mathcal{T}}}
+\newcommand\cU{{\mathcal{U}}}
+\newcommand\calV{{\mathcal{V}}}
+\newcommand\cV{{\mathcal{V}}}
+\newcommand\cW{{\mathcal{W}}}
+\newcommand\cX{{\mathcal{X}}}
+\newcommand\cY{{\mathcal{Y}}}
+\newcommand\cZ{{\mathcal{Z}}}
+
+% gothic-fraktur
+
+\newcommand\fa{{\mathfrak{a}}}
+\newcommand\fA{{\mathfrak{A}}}
+\newcommand\fb{{\mathfrak{b}}}
+\newcommand\fB{{\mathfrak{B}}}
+\newcommand\fc{{\mathfrak{c}}}
+\newcommand\fC{{\mathfrak{C}}}
+\newcommand\fd{{\mathfrak{d}}}
+\newcommand\fD{{\mathfrak{D}}}
+\newcommand\fe{{\mathfrak{e}}}
+\newcommand\fE{{\mathfrak{E}}}
+\newcommand\ff{{\mathfrak{f}}}
+\newcommand\fF{{\mathfrak{F}}}
+\newcommand\fg{{\mathfrak{g}}}
+\newcommand\fG{{\mathfrak{G}}}
+\newcommand\fh{{\mathfrak{h}}}
+\newcommand\fH{{\mathfrak{H}}}
+\newcommand\fk{{\mathfrak{k}}}
+\newcommand\fK{{\mathfrak{K}}}
+\newcommand\fl{{\mathfrak{l}}}
+\newcommand\fL{{\mathfrak{L}}}
+\newcommand\fo{{\mathfrak{o}}}
+\newcommand\fO{{\mathfrak{O}}}
+\newcommand\fm{{\mathfrak{m}}}
+\newcommand\fM{{\mathfrak{M}}}
+\newcommand\fn{{\mathfrak{n}}}
+\newcommand\fN{{\mathfrak{N}}}
+\newcommand\fp{{\mathfrak{p}}}
+\newcommand\fP{{\mathfrak{P}}}
+\newcommand\fq{{\mathfrak{q}}}
+\newcommand\fQ{{\mathfrak{Q}}}
+\newcommand\fr{{\mathfrak{r}}}
+\newcommand\fR{{\mathfrak{R}}}
+\newcommand\fs{{\mathfrak{s}}}
+\newcommand\fS{{\mathfrak{S}}}
+\newcommand\ft{{\mathfrak{t}}}
+\newcommand\fT{{\mathfrak{T}}}
+\newcommand\fu{{\mathfrak{u}}}
+\newcommand\fU{{\mathfrak{U}}}
+\newcommand\fv{{\mathfrak{v}}}
+\newcommand\fV{{\mathfrak{V}}}
+\newcommand\fw{{\mathfrak{w}}}
+\newcommand\fW{{\mathfrak{W}}}
+\newcommand\fx{{\mathfrak{x}}}
+\newcommand\fX{{\mathfrak{X}}}
+\newcommand\fy{{\mathfrak{y}}}
+\newcommand\fY{{\mathfrak{Y}}}
+\newcommand\fz{{\mathfrak{z}}}
+\newcommand\fZ{{\mathfrak{Z}}}
+
+% script fonts
+
+\newcommand\sA{{\mathscr{A}}}
+\newcommand\sB{{\mathscr{B}}}
+\newcommand\sC{{\mathscr{C}}}
+\newcommand\sD{{\mathscr{D}}}
+\newcommand\sE{{\mathscr{E}}}
+\newcommand\sF{{\mathscr{F}}}
+\newcommand\sG{{\mathscr{G}}}
+\newcommand\sH{{\mathscr{H}}}
+\newcommand\sI{{\mathscr{I}}}
+\newcommand\sJ{{\mathscr{J}}}
+\newcommand\sK{{\mathscr{K}}}
+\newcommand\sL{{\mathscr{L}}}
+\newcommand\sM{{\mathscr{M}}}
+\newcommand\sN{{\mathscr{N}}}
+\newcommand\sO{{\mathscr{O}}}
+\newcommand\sP{{\mathscr{P}}}
+\newcommand\sQ{{\mathscr{Q}}}
+\newcommand\sR{{\mathscr{R}}}
+\newcommand\sS{{\mathscr{S}}}
+\newcommand\sT{{\mathscr{T}}}
+\newcommand\sU{{\mathscr{U}}}
+\newcommand\sV{{\mathscr{V}}}
+\newcommand\sW{{\mathscr{W}}}
+\newcommand\sX{{\mathscr{X}}}
+\newcommand\sY{{\mathscr{Y}}}
+\newcommand\sZ{{\mathscr{Z}}}
+
+%bold symbols
+
+\newcommand\balpha{{\boldsymbol{\alpha}}}
+\newcommand\bbe{{\boldsymbol{\beta}}}
+\newcommand\bcov{{\boldsymbol{\nabla}}}
+\newcommand\bdelta{{\boldsymbol{\delta}}}
+\newcommand\bDelta{{\boldsymbol{\Delta}}}
+\newcommand\beps{{\boldsymbol{\varepsilon}}}
+\newcommand\bexp{{\boldsymbol{\exp}}}
+\newcommand\bfeta{{\boldsymbol{\eta}}}
+\newcommand\bga{{\boldsymbol{\gamma}}}
+\newcommand\bgamma{{\boldsymbol{\gamma}}}
+\newcommand\bchi{{\boldsymbol{\chi}}}
+\newcommand\biota{{\boldsymbol{\iota}}}
+\newcommand\bkappa{{\boldsymbol{\kappa}}}
+\newcommand\bl{{\boldsymbol{\ell}}}
+\newcommand\bla{{\boldsymbol{\lambda}}}
+\newcommand\blambda{{\boldsymbol{\lambda}}}
+\newcommand\bmu{{\boldsymbol{\mu}}}
+\newcommand\bnabla{{\boldsymbol{\nabla}}}
+\newcommand\bnu{{\boldsymbol{\nu}}}
+\newcommand\bvarphi{{\boldsymbol{\varphi}}}
+\newcommand\bomega{{\boldsymbol{\omega}}}
+\newcommand\bOmega{{\boldsymbol{\Omega}}}
+\newcommand\bdel{{\boldsymbol{\partial}}}
+\newcommand\bdelbar{{\boldsymbol{\bar\partial}}}
+\newcommand\bphi{{\boldsymbol{\phi}}}
+\newcommand\bPhi{{\boldsymbol{\Phi}}}
+\newcommand\bPi{{\boldsymbol{\Pi}}}
+\newcommand\bpi{{\boldsymbol{\pi}}}
+\newcommand\bpsi{{\boldsymbol{\psi}}}
+\newcommand\bPsi{{\boldsymbol{\Psi}}}
+\newcommand\brho{{\boldsymbol{\rho}}}
+\newcommand\bsD{{\boldsymbol{\mathcal{D}}}}
+\newcommand\bsigma{{\boldsymbol{\sigma}}}
+\newcommand\btau{{\boldsymbol{\tau}}}
+\newcommand\btheta{{\boldsymbol{\theta}}}
+\newcommand\bTheta{{\boldsymbol{\Theta}}}
+\newcommand\bUpsilon{{\boldsymbol{\Upsilon}}}
+\newcommand\bxi{{\boldsymbol{\xi}}}
+\newcommand\bXi{{\boldsymbol{\Xi}}}
+\newcommand\bwp{{\boldsymbol{\wp}}}
+
+%bold-roman symbols
+
+\newcommand\ba{{\mathbf{a}}}
+\newcommand\bA{{\mathbf{A}}}
+\newcommand\bb{{\mathbf{b}}}
+\newcommand\bB{{\mathbf{B}}}
+\newcommand\bc{{\mathbf{c}}}
+\newcommand\bC{{\mathbf{C}}}
+\newcommand\bd{{\mathbf{d}}}
+\newcommand\bD{{\mathbf{D}}}
+\newcommand\bolde{{\mathbf{e}}}
+\newcommand\bE{{\mathbf{E}}}
+\newcommand\boldf{{\mathbf{f}}}
+\newcommand\bF{{\mathbf{F}}}
+\newcommand\bFr{{\mathbf{Fr}}}
+\newcommand\bg{{\mathbf{g}}}
+\newcommand\bG{{\mathbf{G}}}
+\newcommand\bGl{{\mathbf{Gl}}}
+\newcommand\bh{{\mathbf{h}}}
+\newcommand\bH{{\mathbf{H}}}
+\newcommand\bi{{\mathbf{i}}}
+\newcommand\bI{{\mathbf{I}}}
+\newcommand\bIM{{\mathbf{IM}}}
+\newcommand\bj{{\mathbf{j}}}
+\newcommand\bJ{{\mathbf{J}}}
+\newcommand\bk{{\mathbf{k}}}
+\newcommand\bK{{\mathbf{K}}}
+\newcommand\boldl{{\mathbf{l}}}
+\newcommand\bL{{\mathbf{L}}}
+\newcommand\bm{{\mathbf{m}}}
+\newcommand\bM{{\mathbf{M}}}
+\newcommand\bn{{\mathbf{n}}}
+\newcommand\bN{{\mathbf{N}}}
+\newcommand\bo{{\mathbf{o}}}
+\newcommand\bO{{\mathbf{O}}}
+\newcommand\bOb{{\mathbf{Ob}}}
+\newcommand\bp{{\mathbf{p}}}
+\newcommand\bP{{\mathbf{P}}}
+\newcommand\bq{{\mathbf{q}}}
+\newcommand\bQ{{\mathbf{Q}}}
+\newcommand\br{{\mathbf{r}}}
+\newcommand\bR{{\mathbf{R}}}
+\newcommand\bs{{\mathbf{s}}}
+\newcommand\bS{{\mathbf{S}}}
+\newcommand\bt{{\mathbf{t}}}
+\newcommand\bT{{\mathbf{T}}}
+\newcommand\bu{{\mathbf{u}}}
+\newcommand\bU{{\mathbf{U}}}
+\newcommand\bv{{\mathbf{v}}}
+\newcommand\bV{{\mathbf{V}}}
+\newcommand\bw{{\mathbf{w}}}
+\newcommand\bW{{\mathbf{W}}}
+\newcommand\bx{{\mathbf{x}}}
+\newcommand\bX{{\mathbf{X}}}
+\newcommand\by{{\mathbf{y}}}
+\newcommand\bY{{\mathbf{Y}}}
+\newcommand\bz{{\mathbf{z}}}
+\newcommand\bZ{{\mathbf{Z}}}
+\newcommand\bzero{{\mathbf{0}}}
+\newcommand\bone{{\mathbf{1}}}
+
+%derivative symbols
+
+\newcommand{\cov}{\nabla}
+\newcommand{\dirac}{{\not\partial}}
+\DeclareMathOperator{\dd}{d}
+\newcommand{\rd}{\partial}
+
+%greek letters
+
+\newcommand\al{\alpha}
+\newcommand\be{\beta}
+\newcommand\De{\Delta}
+\newcommand\de{\delta}
+\newcommand\eps{\varepsilon}
+\newcommand\ga{\gamma}
+\newcommand\Ga{\Gamma}
+\newcommand\la{\lambda}
+\newcommand\La{\Lambda}
+\newcommand\ka{\kappa}
+\newcommand\om{\omega}
+\newcommand\Om{\Omega}
+\newcommand\si{\sigma}
+\newcommand\Si{\Sigma}
+
+%Hebrew letters
+% Remove the prior definitions from amssymb:
+\let\aleph\relax
+\let\beth\relax
+\let\gimel\relax
+\let\daleth\relax
+% See https://en.wikipedia.org/wiki/Hebrew_alphabet
+% See https://tex.stackexchange.com/questions/226793/what-are-tex-codes-for-hebrew-letters-to-be-used-as-math-mode-symbols
+% See https://www.math.tau.ac.il/~sarabt/hebfont.pdf
+\DeclareFontFamily{U}{rcjhbltx}{}
+\DeclareFontShape{U}{rcjhbltx}{m}{n}{<->rcjhbltx}{}
+\DeclareSymbolFont{hebrewletters}{U}{rcjhbltx}{m}{n}
+\DeclareMathSymbol{\alef}{\mathord}{hebrewletters}{39}
+\DeclareMathSymbol{\bet}{\mathord}{hebrewletters}{98}
+\DeclareMathSymbol{\gimel}{\mathord}{hebrewletters}{103}
+\DeclareMathSymbol{\dalet}{\mathord}{hebrewletters}{100}
+\DeclareMathSymbol{\heh}{\mathord}{hebrewletters}{104}
+\DeclareMathSymbol{\vav}{\mathord}{hebrewletters}{119}
+\DeclareMathSymbol{\zayin}{\mathord}{hebrewletters}{122}
+\DeclareMathSymbol{\chet}{\mathord}{hebrewletters}{120}
+\DeclareMathSymbol{\tet}{\mathord}{hebrewletters}{84}
+\DeclareMathSymbol{\yod}{\mathord}{hebrewletters}{121}
+\DeclareMathSymbol{\kaf}{\mathord}{hebrewletters}{107}
+\DeclareMathSymbol{\lamed}{\mathord}{hebrewletters}{108}
+\DeclareMathSymbol{\mem}{\mathord}{hebrewletters}{109}
+\DeclareMathSymbol{\nun}{\mathord}{hebrewletters}{110}
+\DeclareMathSymbol{\samech}{\mathord}{hebrewletters}{115}
+\DeclareMathSymbol{\ayin}{\mathord}{hebrewletters}{96}
+\DeclareMathSymbol{\peh}{\mathord}{hebrewletters}{112}
+\DeclareMathSymbol{\tzadi}{\mathord}{hebrewletters}{118}
+\DeclareMathSymbol{\kof}{\mathord}{hebrewletters}{113}
+\DeclareMathSymbol{\resh}{\mathord}{hebrewletters}{114}
+\DeclareMathSymbol{\shin}{\mathord}{hebrewletters}{115}
+\DeclareMathSymbol{\taw}{\mathord}{hebrewletters}{116}
+
+%hat symbols
+
+\newcommand\hata{{\hat a}}
+\newcommand\hatA{{\hat A}}
+\newcommand\hatb{{\hat b}}
+\newcommand\hatsB{{\widehat{\mathcal{B}}}}
+\newcommand\hatc{{\hat c}}
+\newcommand\hatsC{{\hat{\mathcal{C}}}}
+\newcommand\hatg{{\hat g}}
+\newcommand\hatsG{{\hat{\mathcal{G}}}}
+\newcommand\hatsH{{\hat{\mathcal{H}}}}
+\newcommand\hatfN{{\hat{\mathcal{N}}}}
+\newcommand\hatsN{{\hat{\mathcal{N}}}}
+\newcommand\hatH{{\widehat H}}
+\newcommand\hatbL{{\hat {\boldsymbol {L}}}}
+\newcommand\hatM{{\hat M}}
+\newcommand\hatN{{\hat N}}
+\newcommand\hatpi{\hat{\pi}}
+\newcommand\hatPhi{{\hat\Phi}}
+\newcommand\hatR{{\hat R}}
+\newcommand\hatSi{{\widehat {\Sigma}}}
+\newcommand\hatrho{\hat{\rho}}
+\newcommand\hatT{{\hat T}}
+\newcommand\hatnu{\hat{\nu}}
+\newcommand\hatu{{\hat u}}
+\newcommand\hatU{{\hat U}}
+\newcommand\hatV{{\widehat V}}
+\newcommand\hatx{{\hat x}}
+\newcommand\hatY{{\widehat Y}}
+\newcommand\hatXi{{\widehat\Xi}}
+\newcommand\hatZ{{\widehat Z}}
+
+%lie algebras
+
+\newcommand\gl{{\mathfrak{g}\mathfrak{l}}}
+\newcommand\fsl{{\mathfrak{s}\mathfrak{l}}}
+\newcommand\so{{\mathfrak{s}\mathfrak{o}}}
+%\newcommand\stab{{\mathfrak{s}\mathfrak{t}\mathfrak{a}\mathfrak{b}}}
+\newcommand\su{{\mathfrak{s}\mathfrak{u}}}
+%\newcommand\fu{{\mathfrak{u}}}
+
+%lie groups
+
+\newcommand\BG{\operatorname{BG}}
+\newcommand\BS{\operatorname{BS}}
+\newcommand\BSO{\operatorname{BSO}}
+\newcommand\BSU{\operatorname{BSU}}
+\newcommand\BSpin{\operatorname{BSpin}}
+\newcommand\BSpinu{{\operatorname{BSpin}^u}}
+\newcommand\BU{\operatorname{BU}}
+\newcommand\BT{\operatorname{BT}}
+\newcommand\CO{\operatorname{CO}}
+\newcommand\tCO{\widetilde\operatorname{CO}}
+\newcommand\EG{\operatorname{EG}}
+\newcommand\ES{\operatorname{ES}}
+\newcommand\ESO{\operatorname{ESO}}
+\newcommand\ESU{\operatorname{ESU}}
+\newcommand\ESpin{\operatorname{ESpin}}
+\newcommand\ESpinu{{\operatorname{ESpin}^u}}
+\newcommand\ET{\operatorname{ET}}
+\newcommand\EU{\operatorname{EU}}
+\newcommand\GL{\operatorname{GL}}
+\newcommand\Or{\operatorname{O}}
+\DeclareMathOperator{\ord}{ord}
+\newcommand\PGL{\operatorname{PGL}}
+\DeclareMathOperator{\PSL}{PSL}
+\newcommand\PSU{\operatorname{PSU}}
+\newcommand\PU{\operatorname{PU}}
+\newcommand\SL{\operatorname{SL}}
+\newcommand\SO{\operatorname{SO}}
+\newcommand\Symp{\operatorname{Sp}}
+\DeclareMathOperator{\Sp}{Sp}
+\newcommand\Spin{\operatorname{Spin}}
+%\newcommand\Spinc{\operatorname{Spin}^c}
+\newcommand\SU{\operatorname{SU}}
+\newcommand\U{\operatorname{U}}
+\DeclareMathOperator{\val}{val}
+
+%miscellaneous symbols
+
+\newcommand\less{\setminus}
+\newcommand\ol{\overline}
+\newcommand\ul{\underline}
+\newcommand\wt{\widetilde}
+\newcommand{\8}{\infty}
+\newcommand\Stratum{\Sigma}
+
+%projective spaces
+
+\newcommand\cp{\mathbb{C}\mathbb{P}}
+\newcommand\hp{\mathbb{H}\mathbb{P}}
+\newcommand\rp{\mathbb{R}\mathbb{P}}
+
+%operator names and roman abbreviations
+
+\DeclareMathOperator{\AC}{AC}
+\newcommand\ad{{\operatorname{ad}}}
+\newcommand\Ad{{\operatorname{Ad}}}
+\DeclareMathOperator{\Aff}{Aff}
+\DeclareMathOperator{\Aherm}{Aherm}
+\newcommand{\arginf}{\operatornamewithlimits{arg\ inf}}
+\newcommand{\argmax}{\operatornamewithlimits{arg\ max}}
+\newcommand{\argmin}{\operatornamewithlimits{arg\ min}}
+\newcommand{\argsup}{\operatornamewithlimits{arg\ sup}}
+\DeclareMathOperator{\algeb}{alg}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\An}{An}
+\newcommand\ASD{{\operatorname{ASD}}}
+\newcommand\barasd{{\overline{\operatorname{asd}}}}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\Arg}{Arg}
+\DeclareMathOperator{\aut}{aut}
+\DeclareMathOperator{\Aut}{Aut}
+\newcommand\Bd{\operatorname{Bd}}
+\DeclareMathOperator{\BMO}{BMO}
+\DeclareMathOperator{\BPS}{BPS}
+\DeclareMathOperator{\BCrit}{BCrit}
+\newcommand\cent{\operatorname{cent}}
+\newcommand\Center{\operatorname{Center}}
+\DeclareMathOperator{\ch}{ch}
+\newcommand\cl{\operatorname{cl}}
+\newcommand\Cl{\operatorname{C\ell}}
+\newcommand\CCl{\operatorname{{\mathbb{C}\ell}}}
+\DeclareMathOperator{\Coh}{Coh}
+\DeclareMathOperator{\cone}{cone}
+\newcommand\Conf{\operatorname{Conf}}
+\DeclareMathOperator{\Conj}{Conj}
+\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\codim}{codim}
+\newcommand\coker{\operatorname{Coker}}
+\newcommand\Coker{\operatorname{Coker}}
+\newcommand\Com{\operatorname{Com}}
+\DeclareMathOperator{\Corank}{Corank}
+\newcommand\cosupp{\operatorname{cosupp}}
+\newcommand\Cov{\operatorname{Cov}}
+\DeclareMathOperator{\Crit}{Crit}
+\newcommand\CS{\operatorname{CS}}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\dbar}{\bar\partial}
+\DeclareMathOperator{\der}{der}
+\DeclareMathOperator{\Def}{Def}
+\newcommand\diag{\operatorname{diag}}
+\newcommand\Diag{\operatorname{Diag}}
+\newcommand\Diff{\operatorname{Diff}}
+\newcommand\diam{\operatorname{diam}}
+\DeclareMathOperator{\mydirac}{\slashed{\partial}}
+%\newcommand\mydirac{\operatorname{\slashed{\partial}}}
+\newcommand\dist{\operatorname{dist}}
+\newcommand\divg{\operatorname{div}}
+\DeclareMathOperator{\Div}{Div}
+\newcommand\Dom{\operatorname{Dom}}
+\newcommand\DR{\operatorname{DR}}
+\DeclareMathOperator{\DT}{DT}
+\newcommand\edim{\operatorname{e-dim}}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Epim}{Epim}
+\newcommand\End{\operatorname{End}}
+\DeclareMathOperator{\erf}{erf}
+\DeclareMathOperator{\erfc}{erfc}
+\newcommand{\essinf}{\operatornamewithlimits{ess\ inf}}
+\newcommand{\esssup}{\operatornamewithlimits{ess\ sup}}
+\DeclareMathOperator{\Euler}{Euler}
+\newcommand\Exp{\operatorname{Exp}}
+\newcommand\Ext{\operatorname{Ext}}
+\newcommand\Fr{\operatorname{Fr}}
+\newcommand\Fred{\operatorname{Fred}}
+\DeclareMathOperator{\genus}{genus}
+\newcommand\Gl{\operatorname{Gl}}
+\DeclareMathOperator{\Glue}{Glue}
+\DeclareMathOperator{\gr}{gr}
+\newcommand\Gr{\operatorname{Gr}}
+\DeclareMathOperator{\GT}{GT}
+\DeclareMathOperator{\GW}{GW}
+\DeclareMathOperator{\GV}{GV}
+\newcommand\grad{\operatorname{grad}}
+\newcommand\Graph{\operatorname{Graph}}
+\DeclareMathOperator{\Grass}{Grass}
+\DeclareMathOperator{\height}{height}
+\newcommand\Herm{\operatorname{Herm}}
+\newcommand\hess{\operatorname{hess}}
+\newcommand\Hess{\operatorname{Hess}}
+\newcommand\Hilb{\operatorname{Hilb}}
+\newcommand\hol{\operatorname{hol}}
+\newcommand\Hol{\operatorname{Hol}}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand\im{\operatorname{im}}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Imm}{Imm}
+\newcommand\Index{\operatorname{index}}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\indx}{index}
+\DeclareMathOperator{\Ind}{Index}
+\DeclareMathOperator{\Inj}{Inj}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\INN}{INN}
+\DeclareMathOperator{\Int}{Int}
+%\DeclareMathOperator{\inv}{inv}
+\DeclareMathOperator{\Iso}{Iso}
+\DeclareMathOperator{\Isom}{Isom}
+\newcommand\Jac{\operatorname{Jac}}
+\DeclareMathOperator{\kernel}{ker}
+\newcommand\Ker{\operatorname{Ker}}
+\DeclareMathOperator{\kod}{kod}
+\DeclareMathOperator{\length}{length}
+\newcommand\Length{\operatorname{Length}}
+\DeclareMathOperator{\Lie}{Lie}
+\newcommand{\limessinf}{\operatornamewithlimits{lim\ ess\ inf}}
+\newcommand{\limesssup}{\operatornamewithlimits{lim\ ess\ sup}}
+\DeclareMathOperator{\LCP}{LCP}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\Log}{Log}
+\DeclareMathOperator{\LSC}{LSC}
+\newcommand\Map{\operatorname{Map}}
+\DeclareMathOperator{\Mass}{Mass}
+\DeclareMathOperator{\Mat}{Mat}
+\newcommand\Met{\operatorname{Met}}
+\newcommand\meas{\operatorname{meas}}
+\DeclareMathOperator{\Mono}{Mono}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Mot}{Mot}
+\newcommand\mult{\operatorname{mult}}
+\newcommand\Norm{\operatorname{Norm}}
+\newcommand\Ob{\operatorname{Ob}}
+\newcommand{\osc}{\operatornamewithlimits{osc}}
+\newcommand\PD{\operatorname{PD}}
+\DeclareMathOperator{\PT}{PT}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\pr}{pr}
+\newcommand\proj{\operatorname{proj}}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\bProj}{\textbf{Proj}}
+\DeclareMathOperator{\pt}{pt}
+%\newcommand\PT{\operatorname{PT}}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\rad}{rad}
+\newcommand\ran{\operatorname{ran}}
+\newcommand\Ran{\operatorname{Ran}}
+\newcommand\rank{\operatorname{rank}}
+\newcommand\Rank{\operatorname{Rank}}
+\newcommand\Real{\operatorname{Re}}
+\newcommand\Red{\operatorname{Red}}
+\DeclareMathOperator{\Res}{Res}
+\newcommand\Ric{\operatorname{Ric}}
+\newcommand\Riem{\operatorname{Riem}}
+\DeclareMathOperator{\Scal}{Scal}
+\newcommand\Scale{\operatorname{Scale}}
+\DeclareMathOperator{\SFF}{II}
+\DeclareMathOperator{\Skew}{Skew}
+\newcommand\sign{\operatorname{sign}}
+\DeclareMathOperator{\Sing}{Sing}
+\newcommand\Smbl{\operatorname{Smbl}}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand\Span{\operatorname{Span}}
+\newcommand\vecspan{\operatorname{Span}}
+\DeclareMathOperator{\spm}{spm}
+\DeclareMathOperator{\Spm}{Spm}
+\newcommand\Stab{\operatorname{Stab}}
+\newcommand\Ster{\operatorname{Ster}}
+\newcommand\supp{\operatorname{supp}}
+\newcommand\sw{sw}
+\DeclareMathOperator{\SW}{SW}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\td}{td}
+\newcommand\Tor{\operatorname{Tor}}
+\newcommand\Th{\operatorname{Th}}
+\newcommand\tr{\operatorname{tr}}
+\newcommand\Tr{\operatorname{Tr}}
+\newcommand\triv{\operatorname{triv}}
+\DeclareMathOperator{\Tub}{Tub}
+\DeclareMathOperator{\UCrit}{UCrit}
+\newcommand\Unif{\operatorname{Unif}}
+\DeclareMathOperator{\USC}{USC}
+\newcommand\Var{\operatorname{Var}}
+\DeclareMathOperator{\VMO}{VMO}
+\DeclareMathOperator{\vind}{vir-index}
+\newcommand\vol{\operatorname{vol}}
+\newcommand\Vol{\operatorname{Vol}}
+\newcommand\Weyl{\operatorname{Weyl}}
+\DeclareMathOperator{\YM}{\mathscr{Y}\!\!\mathscr{M}}
+\DeclareMathOperator{\Zero}{Zero}
+
+%roman and text abbreviations
+
+\newcommand\ac{{\mathrm{ac}}}
+\newcommand\adhm{{\mathrm{adhm}}}
+\newcommand\afortiori{{\emph{a fortiori }}}
+\newcommand\Afortiori{{\emph{A fortiori }}}
+\newcommand\annulus{{\mathrm{annulus}}}
+\newcommand\aposteriori{{\emph{a posteriori }}}
+\newcommand\apriori{{\emph{a priori }}}
+\newcommand\Apriori{{\emph{A priori }}}
+\newcommand\adhoc{{\emph{ad hoc }}}
+\newcommand\Art{{\mathrm{Art}}}
+\newcommand\asd{{\mathrm{asd}}}
+\newcommand\axis{{\mathrm{axis}}}
+\newcommand\background{{\mathrm{background}}}
+\newcommand\ball{{\mathrm{ball}}}
+\newcommand\Bl{{\mathrm{Bl}}}
+\newcommand\can{{\mathrm{can}}}
+\newcommand\mycenter{{\mathrm{center}}}
+\DeclareMathOperator{\chern}{ch}
+\DeclareMathOperator{\Chern}{Ch}
+\DeclareMathOperator{\clos}{clos}
+\DeclareMathOperator{\Cone}{Cone}
+%\newcommand\Cone{{\mathrm{Cone}}}
+\newcommand\closed{{\mathrm{closed}}}
+\newcommand\cont{{\mathrm{cont}}}
+\newcommand\coul{{\mathrm{coul}}}
+\newcommand\coulomb{{\mathrm{coulomb}}}
+\newcommand\curve{{\mathrm{curve}}}
+\newcommand\cyl{{\mathrm{cyl}}}
+\DeclareMathOperator{\Der}{Der}
+\newcommand\dR{{\mathrm{dR}}}
+\newcommand\deRham{{\mathrm{de Rham}}}
+\newcommand\disc{{\mathrm{disc}}}
+\DeclareMathOperator{\emb}{emb}
+\DeclareMathOperator{\embdim}{\mathrm{emb\ dim}}
+\newcommand\ess{{\mathrm{ess}}}
+\newcommand\eucl{{\mathrm{eucl}}}
+\newcommand\euclid{{\mathrm{euclid}}}
+%\newcommand\ev{{\mathrm{ev}}}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\Ev}{Ev}
+\newcommand\even{{\mathrm{even}}}
+\DeclareMathOperator{\expdim}{\mathrm{exp\ dim}}
+\newcommand\expand{{\mathrm{expand}}}
+\newcommand\ext{{\mathrm{ext}}}
+\newcommand\firstcat{{\mathrm{fc}}}
+\newcommand\fflat{\text{flat}}
+\newcommand\FS{{\mathrm{FS}}}
+\newcommand\Harm{{\mathrm{Harm}}}
+\newcommand\high{{\mathrm{high}}}
+%\newcommand\hol{{\mathrm{hol}}}
+\newcommand\id{{\mathrm{id}}}
+\DeclareMathOperator{\inn}{in}
+\newcommand\inv{{\mathrm{inv}}}
+\newcommand\ideal{{\mathrm{ideal}}}
+\newcommand\irr{{\mathrm{irr}}}
+\newcommand\loc{{\mathrm{loc}}}
+\newcommand\low{{\mathrm{low}}}
+%\newcommand\loc{{\textsc{loc}}}
+\newcommand\LC{{\mathrm{LC}}}
+\newcommand\model{{\mathrm{model}}}
+\newcommand\mutatis{{\emph{mutatis mutandis }}}
+\newcommand\nbhd{{\mathrm{nbhd}}}
+\newcommand\neck{{\mathrm{neck}}}
+\newcommand\Neck{{\mathrm{Neck}}}
+\newcommand\odd{{\mathrm{odd}}}
+\newcommand\pinch{{\mathrm{pinch}}}
+\newcommand\pp{{\mathrm{pp}}}
+%\newcommand\myref{{\mathrm{ref}}}
+\newcommand\myref{{\textsc{ref}}}
+\newcommand\op{{\mathrm{op}}}
+\newcommand\Op{{\mathrm{Op}}}
+\newcommand\poly{{\mathrm{poly}}}
+\newcommand\prim{{\mathrm{prim}}}
+\newcommand\ps{{\mathrm{ps}}}
+\newcommand\red{{\mathrm{red}}}
+\newcommand\refer{{\mathrm{ref}}}
+\newcommand\reg{{\mathrm{reg}}}
+\DeclareMathOperator{\rel}{rel}
+\newcommand\RF{{\mathrm{RF}}}
+\newcommand\righthalf{{\mathrm{right}}}
+\newcommand\Rm{{\mathrm{Rm}}}
+\newcommand\rnd{{\mathrm{rnd}}}
+\newcommand\round{{\mathrm{round}}}
+\newcommand\scale{{\mathrm{scale}}}
+\newcommand\Sch{{\mathrm{Sch}}}
+\newcommand\set{{\mathrm{set}}}
+\newcommand\Set{{\mathrm{set}}}
+\newcommand\Sets{{\mathrm{Sets}}}
+\newcommand\sing{\mathrm{sing}}
+\newcommand\slice{{\mathrm{slice}}}
+\newcommand\sm{{\mathrm{sm}}}
+\newcommand\smooth{\mathrm{smooth}}
+\newcommand\sphere{\mathrm{sphere}}
+\newcommand\sss{{\mathrm{ss}}}
+\newcommand\stab{\mathrm{vir}}
+\newcommand\stereo{\mathrm{stereo}}
+\newcommand\spin{\text{spin}}
+\newcommand\spinc{\text{$\mathrm{spin}^c$ }}
+\newcommand\spinu{\text{$\mathrm{spin}^u$ }}
+\newcommand\Spinc{\text{$\mathrm{Spin}^c$}}
+\newcommand\Spinu{\text{$\mathrm{Spin}^u$}}
+\newcommand\std{{\mathrm{std}}}
+\newcommand\sym{{\mathrm{sym}}}
+\newcommand\symp{\mathrm{symp}}
+\newcommand\tops{\mathrm{top}}
+\newcommand\tub{{\mathrm{tub}}}
+\newcommand\tube{{\mathrm{tube}}}
+\newcommand\upperhalf{{\mathrm{top}}}
+\newcommand\vd{\mathrm{vd}}
+\newcommand\vir{\mathrm{vir}}
+%\newcommand\ym{\mathrm{ym}}
+\newcommand\ym{\textsc{ym}}
+
+%tilde symbols
+
+\newcommand\ta{{\tilde a}}
+\newcommand\tA{{\tilde A}}
+\newcommand\tb{{\tilde b}}
+\newcommand\tB{{\tilde B}}
+\newcommand\tbE{{\widetilde{\mathbf{E}}}}
+\newcommand\tsC{{\tilde\sC}}
+\newcommand\tcsC{{}^\circ{\tilde\sC}}
+\newcommand\tD{{\tilde D}}
+\newcommand\te{{\widetilde e}}
+\newcommand\tE{{\tilde E}}
+\newcommand\tf{{\tilde f}}
+\newcommand\tF{{\widetilde F}}
+\newcommand\tbFr{{\widetilde{\mathbf{Fr}}}}
+\newcommand\tg{{\tilde g}}
+\newcommand\tG{{\widetilde G}}
+\newcommand\tGl{{\widetilde {\boldsymbol{Gl}}}}
+\newcommand\tbga{{\widetilde{\boldsymbol{\gamma}}}}
+\newcommand\tGa{{\tilde\Gamma}}
+\newcommand\tiota{{\tilde\iota}}
+\newcommand\tla{{\tilde \lambda}}
+\newcommand\tl{\widetilde  {<}}
+\newcommand\tLa{{\widetilde \Lambda}}
+\newcommand\tfM{{\tilde{\mathfrak{M}}}}
+\newcommand\tM{{\tilde M}}
+\newcommand\tN{{\tilde N}}
+\newcommand\tsN{{\widetilde\sN}}
+\newcommand\tom{{\tilde \om}}
+\newcommand\tOm{{\widetilde \Om}}
+\newcommand\tsO{{\tilde O}}
+\newcommand\tP{{\widetilde P}}
+\newcommand\tphi{{\widetilde\phi}}
+\newcommand\tPhi{{\widetilde\Phi}}
+\newcommand\tPi{{\widetilde\Pi}}
+\newcommand\tpi{{\widetilde\pi}}
+\newcommand\tp{{\tilde p}}
+\newcommand\tq{{\tilde q}}
+\newcommand\tQ{{\tilde Q}}
+\newcommand\tR{{\widetilde R}}
+\newcommand\tS{{\widetilde S}}
+\newcommand\tSigma{{\widetilde {\Sigma}}}
+\newcommand\ts{{\tilde s}}
+\newcommand\tT{{\tilde T}}
+\newcommand\tu{{\tilde u}}
+\newcommand\tU{{\tilde U}}
+\newcommand\tsU{{\widetilde\sU}}
+\newcommand\tUpsilon{{\widetilde\Upsilon}}
+\newcommand\tv{{\tilde v}}
+\newcommand\tV{{\tilde V}}
+\newcommand\tvartheta{{\tilde\vartheta}}
+\newcommand\tX{{\tilde X}}
+\newcommand\tXi{{\widetilde\Xi}}
+\newcommand\ty{{\tilde y}}
+\newcommand\tz{{\tilde z}}
+\newcommand\tZ{{\widetilde Z}}
+\newcommand\tsZ{{\widetilde\sZ}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              end of file
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -1,0 +1,128 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%           latexformat.tex
+%           Paul Feehan (c) 2022
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%marginal note style
+
+% \marginparsep 0.125in
+% \marginparwidth 0.875in
+
+%secnumdepth=2
+
+%table of contents style
+
+\setcounter{tocdepth}{4}
+
+%theorems, definitions, etc.
+
+%\theoremstyle{plain} --- default
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem*{thm*}{Theorem}
+\newtheorem{alg}[thm]{Algorithm}
+\newtheorem{claim}[thm]{Claim}
+\newtheorem{cond}[thm]{Condition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{crit}[thm]{Criterion}
+\newtheorem{falsethm}[thm]{``Theorem''}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem*{lem*}{Lemma}
+\newtheorem{mainthm}{Theorem}
+\newtheorem*{mainthm*}{Theorem}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{mainlem}[mainthm]{Lemma}
+\newtheorem{mainprop}[mainthm]{Proposition}
+\newtheorem{obs}[thm]{Observation}
+\newtheorem{prop}[thm]{Proposition}
+
+\theoremstyle{definition}
+
+\newtheorem{assump}[thm]{Assumption}
+%\newtheorem{case}{Case}\renewcommand{\thecase}{}
+%\newtheorem{case}{Case}
+%\newtheorem{subcase}{Case}
+%\numberwithin{subcase}{case}
+\newtheorem*{case*}{Case}
+\newtheorem{conj}[thm]{Conjecture}
+\newtheorem{conv}[thm]{Convention}
+\newtheorem{data}[thm]{Data}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem*{defn*}{Definition}
+\newtheorem{exmp}[thm]{Example}
+\newtheorem*{exmp*}{Example}
+\newtheorem{exer}[thm]{Exercise}
+\newtheorem{hyp}[thm]{Hypothesis}
+\newtheorem{mainconj}[mainthm]{Conjecture}
+\newtheorem{maindefn}[mainthm]{Definition}
+\newtheorem{mainques}[mainthm]{Question}
+\newtheorem{method}{Method}
+\newtheorem{notn}[thm]{Notation} \renewcommand{\thenotn}{}
+\newtheorem{optsubproject}[thm]{Optional Subproject}
+\newtheorem{prin}[thm]{Principle}
+\newtheorem{prob}[thm]{Problem}
+\newtheorem{project}[thm]{Project}
+\newtheorem{projprog}[thm]{Project-in-progress}
+\newtheorem{ques}[thm]{Question}
+\newtheorem{step}{Step}\renewcommand{\thestep}{}
+\newtheorem{strat}[thm]{Strategy}
+\newtheorem{subproject}[thm]{Subproject}
+
+\theoremstyle{remark}
+
+\newtheorem{ack}[thm]{Acknowledgement} \renewcommand{\theack}{}
+%\newtheorem{case}{Case}\renewcommand{\thecase}{}
+\newtheorem{case}{Case}\renewcommand{\thecase}{}
+\newtheorem{subcase}{Case}\renewcommand{\thesubcase}{}
+\numberwithin{subcase}{case}
+\newtheorem{subsubcase}{Case}\renewcommand{\thesubsubcase}{}
+\numberwithin{subsubcase}{subcase}
+\newtheorem{conc}{Conclusion}
+\newtheorem{mynote}{Note}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem*{rmk*}{Remark}
+\newtheorem{soln}{Solution} \renewcommand{\thesoln}{}
+\newtheorem{summ}{Summary}  \renewcommand{\thesumm}{}
+
+%alphabetic labels for item lists
+
+\makeatletter
+\def\alphenumi{
+  \def\theenumi{\alph{enumi}}
+  \def\p@enumi{\theenumi}
+  \def\labelenumi{(\@alph\c@enumi)}}
+\makeatother
+
+%turn on/off alphabetic labels for item lists
+
+%\alphenumi
+
+%case numbering
+
+\makeatletter
+\def\thecase{\@arabic\c@case}
+\makeatother
+
+%equation numbering
+
+%\numberwithin{equation}{section}
+
+%figure numbering
+%\counterwithin{figure}{section}
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+
+%step numbering
+
+\makeatletter
+\def\thestep{\@arabic\c@step}
+\makeatother
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              end of file
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
