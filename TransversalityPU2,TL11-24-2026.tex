@@ -1,0 +1,852 @@
+%WallCrossingNotes.tex
+
+
+\documentclass[11pt]{amsart}
+
+
+\usepackage{amssymb,hyperref,mathrsfs,paralist,slashed,url,verbatim}
+\usepackage[usenames,dvipsnames]{color}
+
+%%%%%%%%%%%%
+% page setup
+\setlength{\oddsidemargin}{0.125in}
+\setlength{\evensidemargin}{0.125in}
+\setlength{\textwidth}{6.375in}
+\setlength{\textheight}{8.5in}
+\topskip 0in
+\topmargin 0.375in
+\footskip 0.25in
+\renewcommand{\baselinestretch}{1}
+
+\input{latexformat}
+\input{latexnewmacros}
+%\input{/Users/pfeehan/Dropbox/LATEX/Texinputs/latexformat}
+%\input{/Users/pfeehan/Dropbox/LATEX/Texinputs/latexnewmacros}
+%\input{/Users/tglen/Dropbox/LATEX/Texinputs/latexformat}
+%\input{/Users/tglen/Dropbox/LATEX/Texinputs/latexnewmacros}
+%\input{/Users/lenesst/Dropbox/LATEX/Texinputs/latexformat}
+%input{/Users/lenesst/Dropbox/LATEX/Texinputs/latexnewmacros}
+
+
+
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{aliascnt}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\geometry{margin=1in}
+
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Dop}{\mathscr D}
+\newcommand{\hzero}{\mathfrak h_0}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+
+
+\textwidth 6in
+%\textheight 8.5in
+\oddsidemargin 0.25in
+\evensidemargin 0.25in
+
+
+
+
+\marginparsep 0.125in
+\marginparwidth 0.875in
+
+
+\input{xy}
+\xyoption{all}
+
+\begin{document}
+
+\section{Transvesality for the $\PU(2)$ monopole equations}
+
+
+
+
+
+Let \(X\) be a closed, connected, oriented smooth four-manifold, let
+\((g,J)\) be an orientation-compatible almost-Hermitian structure, and let
+\(E\to X\) be a Hermitian rank-two bundle with a fixed unitary connection on
+\(\det E\).  We write
+\[
+W^+_{g,J}=\Lambda_J^{0,0}\oplus\Lambda_J^{0,2},
+\qquad
+W^-_{g,J}=\Lambda_J^{0,1},
+\]
+and write a positive spinor as
+\[
+\Phi=(\varphi,\psi)
+\in\Omega^0(E)\oplus\Omega_J^{0,2}(E).
+\]
+A unitary connection \(A\) on \(E\) is always assumed to induce the fixed
+connection on \(\det E\).
+
+\subsection{The perturbed $\PU(2)$ monopole equations}
+To introduce our perturbations of the $\PU(2)$ monopole equations more concisely, we define a perturbation
+of the coupled Dirac operator,
+\begin{equation}
+\label{eq:CentralPerturbedDiracOperator}
+\Dop_{A,g,J,\eta,\vartheta}
+=
+e^{-i\eta}\bar\partial_A+e^{i\eta}\bar\partial_A^{*g}+\rho_{g,J}(\vartheta)
+:
+\Omega^0(W^+\otimes E)\longrightarrow \Omega^0(W^-\otimes E).
+\end{equation}
+For $\si_-\in C^k(\Hom_\CC(\Lambda_J^{2,0},\Lambda_J^{0,2}))$, define
+\begin{equation}
+\label{eq:Define(20)(02)Pert}
+\sR(\si_-):=\si_-\otimes\id_{\fsl(E)}:\Lambda_J^{2,0}(\fsl(E))\to \Lambda_J^{0,2}(\fsl(E)).
+\end{equation}
+We also use additional perturbations
+\begin{equation}
+\label{eq:Perturbations}
+\vartheta\in C^k(X;\Lambda^1\otimes \CC),
+\qquad
+\tau_0,\tau_2,\eta\in C^k(X;\RR),
+\qquad
+\tau_-\in C^k(X;\CC),
+\end{equation}
+and write the perturbed equations as
+\begin{subequations}
+\label{eq:PU(2)_Monopole_Equations_Perturbed}
+\begin{align}
+\label{eq:PU(2)_Monopole_Equations_Perturbed(1,1)}
+(\Lambda_\omega F_A)_0
+-\frac{\ii}{2}\tau_0(\varphi\otimes\varphi^{*})_0
++\frac{\ii}{2}\tau_2 *_g(\psi\otimes\psi^{*})_0
+&
+\\ \notag
++\ii r\frac{(\varphi\otimes\varphi^{*})_0}{\gamma^2+\abs{\varphi}^2}
++\ii r\frac{*_g(\psi\otimes\psi^{*})_0}{\gamma^2+\abs{\psi}^2}
+&=0\in \Omega^0(\su(E)),
+\\
+\label{eq:PU(2)_Monopole_Equations_Perturbed(0,2)}
+(F_A^{0,2})_0
+-\frac12\tau_-(\psi\otimes\varphi^*)_0
+-\frac12\sR(\si_-)\,(\varphi\otimes\psi^*)_0
+&=0 \in \Omega^{0,2}(\fsl(E)),
+\\
+\Dop_{A,g,J,\eta,\vartheta}(\varphi,\psi) &= 0 \in\Omega^{0,1}(E).
+\end{align}
+\end{subequations}
+Note that in \eqref{eq:PU(2)_Monopole_Equations_Perturbed(0,2)}, the term $(\varphi\otimes\psi^*)_0$ is a section of $\Lambda^{2,0}(\fsl(E))$, explaining the need for the perturbation $\sR(\si^-)$ defined in \eqref{eq:Define(20)(02)Pert} to be a section of a vector bundle rather than just a scalar-valued function.
+Let $\sP$ denote the space of parameters:
+\begin{equation}
+\label{eq:DefineParameterSpace}
+\sP:=
+C^k(X;\Lambda^1\otimes\CC)
+\oplus
+C^k(X;\RR^3)
+\oplus 
+C^k(X;\CC)
+\oplus
+C^k(\Hom_\CC(\Lambda_J^{2,0},\Lambda_J^{0,2})).
+\end{equation}
+We consider these parameterized equations as a map,
+\begin{equation}
+\label{eq:PU(2)_Monopole_Equations_Parameterized_Map}
+\sF_{\gamma,r}:
+\sA_E\times W^{1,p}(E\oplus \Lambda^{0,2}\otimes_\CC E)\times \sP
+\to
+\sE_0\oplus \sE_{0,2} \oplus \sE_{0,1},
+\end{equation}
+where
+\begin{align*}
+\sE_0&= L^p(\su(E)),
+\\
+\sE_{0,2}&=L^p( \Lambda^{0,2}\otimes\fsl(E)),
+\\
+\sE_{0,1}&=L^p( \Lambda^{0,1}\otimes_\CC E).
+\end{align*}
+For parameters $(\vartheta,\tau_0,\tau_0,\tau_0,\sigma_0,\eta)\in\sP$, we write
+\begin{multline}
+\label{eq:PU(2)_Monopole_Equations_PerturbedMap}
+\sA_E\times W^{1,p}(E\oplus \Lambda^{0,2}\otimes_\CC E)
+\ni
+(A,\varphi,\psi)
+\mapsto
+\\\sF_{\gamma,r,\vartheta,\tau_0,\tau_0,\tau_0,\sigma_0,\eta}(A,\varphi,\psi)
+:=
+\sF_{\gamma,r}(A,\varphi,\psi,\vartheta,\tau_0,\tau_0,\tau_0,\sigma_0,\eta)
+\in
+\sE_0\oplus \sE_{0,2} \oplus \sE_{0,1}.
+\end{multline}
+Our objective is then to show that
+
+\begin{thm}
+\label{thm:GenericTransversality}
+Let $(X,g,J)$ be a smooth, closed, almost Hermitian four-manifold.
+Let $E\to X$ be a Hermitian rank-two vector bundle with a fixed unitary connection on $\det E$.
+Let 
+\[
+\pi_{\sP}:\sA_E\times W^{1,p}(E\oplus \Lambda^{0,2}\otimes_\CC E) \times\sP \to \sP,
+\]
+be the projection map.
+Then, there is a second category subspace $\sP_{\reg}\subset\sP$ such that for all $\bp\in\sP_{\reg}$,
+the restriction of $\sF_{\gamma,r}$ to $\pi_{\sP}^{-1}(\sP_{\reg})$ vanishes transversely.
+\end{thm}
+
+\subsection{The linearization}
+
+
+We assume throughout this section that 
+\begin{equation}
+\label{eq:Solution}
+\bA=(A,\varphi,\psi,\vartheta,\tau_0,\tau_2,\tau_-,\sigma_0,\eta)
+\in
+\sA(E,H)\times W^{1,p}(E)\oplus W^{1,p}(\Lambda^{0,2}(E)) \times \sP,
+\end{equation}
+is a solution of the parameterized $\PU(2)$ monopole equations \eqref{eq:PU(2)_Monopole_Equations_Perturbed}.
+Our goal is to show that
+
+\begin{prop}[Surjectivity of the linearization]
+\label{prop:Surject_of_PU(2)_TaubesPert_Lineariz}
+If $D\sF_\bA$ is the linearization of the map $\sF$ in \eqref{eq:PU(2)_Monopole_Equations_Parameterized_Map}
+at the point $\bA$ defined in \eqref{eq:Solution}, then
+then 
+\[
+\left(\Ran D\sF_\bA\right)^\perp=(0).
+\]
+\end{prop}
+
+We will write elements of the cokernel of $D\sF_\bA$ as
+\begin{equation}
+\label{eq:Orthog_To_PU(2)Lineariz}
+(\eta_1,\eta_2,\eta_3)\in
+\left(\Ran D\sF_\bA\right)^\perp
+=
+\Ker (D\sF_\bA)^*,
+\end{equation}
+where
+$\eta_1\in\sE_{(1,1)}$, $\eta_2\in\sE_{(0,2)}$, and $\eta_3\in\sE_{(0,1)}$.
+By applying elliptic regularity to the operator
+\[
+D\sF_\bA(D\sF_\bA)^*,
+\]
+we see that $(\eta_1,\eta_2,\eta_3)$ is continuous.
+
+
+
+
+We assume throughout this section that 
+\begin{equation}
+\label{eq:Solution}
+\bA=(A,\varphi,\psi,\vartheta,\tau_0,\tau_2,\tau_-,\sigma_0,\eta)
+\in
+\sA(E,H)\times W^{1,p}(E)\oplus W^{1,p}(\Lambda^{0,2}(E)) \times \sP,
+\end{equation}
+is a solution of the parameterized $\PU(2)$ monopole equations \eqref{eq:PU(2)_Monopole_Equations_Perturbed}.
+
+We first present some partial computations.
+Define
+\begin{equation}
+\label{eq:(1,1)varphi_terms}
+\sP^{1,1}:W^{1,p}(E)\to L^p(\su(E)),\quad
+\sP^{1,1}(\varphi)=
+-\frac{\ii}{2}\tau_0(\varphi\otimes\varphi^*)_0
++
+\ii r\frac{(\varphi\otimes\varphi^*)_0}{\gamma^2+\abs{\varphi}^2}.
+\end{equation}
+We define 
+%[FLAG: Should be $1/(\gamma^2+t)$?]
+$T(t):= 1/(\gamma^2+t)$ so
+\begin{equation}
+\label{eq:DefineT'}
+T'(t)=\frac{-2t}{(\gamma^2+t)^2}.
+\end{equation}
+Then,
+\begin{multline}
+\label{eq:Lineariz(1,1)varphi_terms}
+D\sP_\varphi^{1,1}(\delta\varphi)
+=
+\left( -\frac{\ii}{2}\tau_0+\ii r T(|\varphi|^2)\right)
+\left( (\varphi\otimes (\delta\varphi^*))_0 + ((\delta\varphi)\otimes \varphi^*)_0\right)
+\\
++
+\ii  2 r (\varphi\otimes\varphi^*)_0 T'(|\varphi|^2)\Real(\varphi,\delta\varphi)
+\end{multline}
+Similarly, if we define
+\begin{equation}
+\label{eq:(1,1)psi_terms}
+\sQ^{1,1}:W^{1,p}(\Lambda^{0,2}\otimes E)\to L^p(\su(E)),\quad
+\sQ^{1,1}(\varphi)=
+\frac{\ii}{2}\tau_2\star (\psi\otimes\psi^*)_0
++
+\ii r\frac{\star (\psi\otimes\psi^*)_0}{\gamma^2+\abs{\psi}^2}.
+\end{equation}
+then
+\begin{multline}
+\label{eq:Lineariz(1,1)psi_terms}
+D\sQ_\psi^{1,1}(\delta\psi)
+=
+\left( \frac{\ii}{2}\tau_2+\ii r T(|\psi|^2)\right)
+\left(\star (\psi\otimes (\delta\psi^*))_0 + \star ((\delta\psi)\otimes \psi^*)_0\right)
+\\
++
+\ii  2 r \star (\psi\otimes\psi^*)_0 T'(|\psi|^2)\Re(\psi,\delta\psi)
+\end{multline}
+
+
+We now compute the linearization of $\sF$ at $\bA$.
+
+\begin{prop}
+Let $\bA$, as in \eqref{eq:Solution},  be a solution of the parameterized $\PU(2)$ monopole equations \eqref{eq:PU(2)_Monopole_Equations_Perturbed}.  Then the
+linearization of the parameterized $\PU(2)$ monopole map $\sF$ defined in \eqref{eq:PU(2)_Monopole_Equations_Parameterized_Map} at
+$\bA$ with respect to the parameters $(A,\varphi,\psi)$ is given by
+\begin{subequations}
+\label{eq:LinearizationOfPerturbedPU2MonopoleMap}
+\begin{align}
+\label{eq:LinearizationOfPerturbedPU2MonopoleMap_A}
+D\sF_\bA(\delta A)
+&=\left(\Lambda_\omega d_A (\delta A) ,\pi^{0,2}d_A (\delta A) ,e^{-i\eta}i\rho(\delta A)(\varphi)+e^{i\eta}i\rho(\delta A)(\psi) \right)
+\\
+\label{eq:LinearizationOfPerturbedPU2MonopoleMap_varphi}
+D\sF_\bA(\delta\varphi)
+&=\left(D\sP_\varphi^{1,1}(\delta\varphi) , -\frac{1}{2}\tau_-(\psi\otimes (\delta\varphi)^*)_0 -\frac{1}{2}\sR(\si_-)(\delta\varphi\otimes\psi^*)_0,
+e^{-i\eta}\bar\partial_A(\delta\varphi)+\rho(\vartheta)(\delta\varphi) \right)
+\\
+\label{eq:LinearizationOfPerturbedPU2MonopoleMap_psi}
+D\sF_\bA(\delta\psi)
+&=\left(D\sQ_\psi^{1,1}(\delta\psi) ,
+-\frac{1}{2}\tau_-((\delta\psi)\otimes \varphi^*)_0 -\frac{1}{2}\sR(\si_-)(\varphi,\delta\psi) ,
+e^{i\eta}\bar\partial_A^*(\delta\psi)+\rho(\vartheta)(\delta\psi) \right)
+\end{align}
+\end{subequations}
+while the linearization with respect to the perturbation parameters is given by
+\begin{subequations}
+\label{eq:LinearizationOfPerturbedPU2MonopoleMapPerturbations}
+\begin{align}
+\label{eq:LinearizationOfPerturbedPU2MonopoleMap_vartheta}
+D\sF_\bA(\delta \vartheta)
+&=\left(0 ,0 ,\rho(\delta\vartheta)(\varphi+\psi) \right)
+\\
+\label{eq:LinearizationOfPerturbedPU2MonopoleMap_tau0}
+D\sF_\bA(\delta\tau_0)
+&=\left(-\frac{\ii}{2}(\delta\tau_0)(\varphi\otimes\varphi^*)_0 ,0,0 \right)
+\\
+\label{eq:LinearizationOfPerturbedPU2MonopoleMap_tau2}
+D\sF_\bA(\delta\tau_2)
+&=\left( \frac{\ii}{2}(\delta\tau_2)(\psi\otimes\psi^*)_0,0 ,0 \right)
+\\
+D\sF_\bA(\delta\tau_-)
+\label{eq:LinearizationOfPerturbedPU2MonopoleMap_tau-}
+&=\left(0 ,-\frac{1}{2}(\delta\tau_-)(\psi\otimes\varphi^*)_0 ,0 \right)
+\\
+\label{eq:LinearizationOfPerturbedPU2MonopoleMap_sigma-}
+D\sF_\bA(\delta\sigma_-)
+&=\left(0 ,-\frac{1}{2}\sR(\delta\sigma_-)(\varphi\otimes\psi^*) ,0 \right)
+\\
+%TL9-14-2026: Possibly omit
+\label{eq:LinearizationOfPerturbedPU2MonopoleMap_eta}
+D\sF_\bA(\delta\eta)
+&=\left(0,0 ,\left(-e^{i\eta}\bar\partial_A\varphi+e^{i\eta}\bar\partial_A^*\psi\right)(\delta\eta) \right)
+\end{align}
+\end{subequations}
+\end{prop}
+
+\subsection{Algebraic conditions on the cokernel}
+
+
+
+\begin{defn}[Rank-two spinor locus]
+\label{defn:RankTwoLocus}
+View $\Phi_x\in W_{\can}^+\otimes E|_x$ as a complex linear map
+\[
+\Phi_x:W_{g,J,x}^{+,*}\longrightarrow E_x.
+\]
+Set
+\[
+X_\Phi^{(2)}
+:=\{x\in X:\rank_{\CC}\Phi_x=2\}.
+\]
+A monopole is called \emph{rank two} if \(X_\Phi^{(2)}\neq\varnothing\).
+Since rank is upper semicontinuous, \(X_\Phi^{(2)}\) is open.
+\end{defn}
+
+
+\begin{lem}
+\label{lem:Orthog_To_Vartheta}
+If $x\in X_{(\varphi,\psi)}^{(2)}$ and for all $\delta\vartheta\in C^k(X;\Lambda^1\otimes\CC)$
+\[
+(D\sF_\bA(\delta\vartheta),\eta_3)=0,
+\]
+then $\eta_3(x)=0$.
+\end{lem}
+
+\begin{proof}
+By \eqref{eq:LinearizationOfPerturbedPU2MonopoleMap}, the assumption implies that
+\[
+(\rho(\delta\vartheta)(\varphi+\psi),\eta_3)=0,
+\]
+for all $\delta\vartheta\in C^k(X;\Lambda^1\otimes\CC)$.  For any $v\in T_Xx^*\otimes\CC$, by taking
+$\delta\vartheta$ which approximates 
+the tensor product of the Dirac delta supported at $x\in X$ with $v$, the preceding equality implies that
+\begin{equation}
+\label{eq:PointwiseOrthogonality_of_rho}
+\langle \rho(v)(\varphi(x)+\psi(x)),\eta_3(x)\rangle=0.
+\end{equation}
+However, because $(\varphi,\psi)$ has rank-two at $x$, the map
+\[
+\rho: T_x^*X\otimes\CC \to \Hom((W^+)^*,E), 
+\]
+is an isomorphism, so \eqref{eq:PointwiseOrthogonality_of_rho} implies that $\eta_3(x)=0$ as required.
+\end{proof}
+
+Lemma \ref{lem:Orthog_To_Vartheta} implies that if $(\eta_1,\eta_2,\eta_3)$ satisfy \eqref{eq:Orthog_To_PU(2)Lineariz}, then we can assume that $\eta_3=0$.
+
+For $\eta=(\eta_1,\eta_2,0)$ satisfying \eqref{eq:Orthog_To_PU(2)Lineariz}, we consider $\eta$ as an element of
+$\Omega^+(\su(E))$ and, as in Feehan and Leness \cite[Definition 2.20, p. 298]{FL1},
+define its rank at $x\in X$ as the real rank of the real linear map 
+\[
+\Lambda_x^+\to \su(E_x),
+\]
+defined by $\eta$.  
+
+
+
+Before considering other variations, we record the following identities.
+From \cite[Equation (10.1.29), p. 222]{Feehan_Leness_introduction_virtual_morse_theory_so3_monopoles},
+\begin{equation}
+\label{eq:QuadraticForm_MatrixNorm_Equality}
+\langle \sigma\otimes\varphi^*,\zeta\rangle_{\gl(E)}
+=
+\langle \sigma,\zeta\varphi\rangle_E,
+\quad\text{for all $\sigma,\varphi\in\Omega^0(E)$ and $\zeta\in\Omega^0(\gl(E))$.}
+\end{equation}
+From \cite[Equation (10.1.32), p. 223]{Feehan_Leness_introduction_virtual_morse_theory_so3_monopoles},
+\begin{equation}
+\label{eq:QuadraticForm_MatrixNorm_Equality(0,2)}
+\langle \tau\otimes\psi^*,\zeta\rangle_{\gl(E)}
+=
+\langle \tau,\zeta\psi\rangle_{\Lambda^{0,2}(E)},
+\quad\text{for all $\sigma,\varphi\in\Omega^0(E)$ and $\zeta\in\Omega^0(\gl(E))$.}
+\end{equation}
+
+Next, we note that
+
+\begin{lem}
+\label{lem:SurjectiveQuadraticVariation}
+If $v\in E|_x$ is non-zero, then the map
+\[
+E|_x\ni w
+\mapsto
+\ii (v\otimes w^*+w\otimes v^*)_0
+\in
+\su(E|_x),
+\]
+is surjective.
+\end{lem}
+
+\begin{proof}
+Pick an orthonormal basis $\{e_1,e_2\}$ for $E|_x$ such that $v$ is a multiple of $e_1$.
+Without loss of generality, we can assume $v=e_1$.  Write $w=a e_1+be_2$ where $a,b\in\CC$.
+Then, with respect to the basis $\{e_1,e_2\}$,
+\[
+\ii (v\otimes w^*+w\otimes v^*)_0
+=
+\ii \begin{pmatrix} \Real(a) & \bar b \\ b &-\Real(a)\end{pmatrix},
+\]
+from which one can see the asserted surjectivity.
+\end{proof}
+
+
+\begin{lem}
+Let $x\in X_{(\varphi,\psi)}^{(2)}$ and let $(\eta_1,\eta_2,0)$ satisfy \eqref{eq:Orthog_To_PU(2)Lineariz}.
+If  for all $\delta\tau_0\in C^k(X;\ubarRR)$
+\[
+(D\sF_\bA(\delta\tau_0),(\eta_1,\eta_2,\eta_3))=0,
+\]
+then 
+\begin{equation}
+\label{eq:Pointwise_delta_tau0}
+\langle (\varphi\otimes\varphi^*)_0,i\eta_1\rangle_{\su(E)|_x}
+=
+\langle \varphi,i\eta_1\varphi\rangle_{E|_x}
+=
+0.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+
+\end{proof}
+
+
+\begin{lem}
+Let $x\in X_{(\varphi,\psi)}^{(2)}$ and let $(\eta_1,\eta_2,0)$ satisfy \eqref{eq:Orthog_To_PU(2)Lineariz}.
+If  for all $\delta\tau_2\in C^k(X;\ubarRR)$
+\[
+(D\sF_\bA(\delta\tau_2),(\eta_1,\eta_2,\eta_3))=0,
+\]
+then 
+\begin{equation}
+\label{eq:Pointwise_delta_tau0}
+\langle \star (\psi\otimes\psi^*)_0,i\eta_1\rangle_{\su(E)|_x}
+=
+0.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+
+\end{proof}
+
+\begin{lem}
+\label{lem:OrthogTo_Sigma-}
+Let $x\in X_{(\varphi,\psi)}^{(2)}$ and let $(\eta_1,\eta_2,0)$ satisfy \eqref{eq:Orthog_To_PU(2)Lineariz}.
+Then
+\begin{equation}
+\label{eq:OrthogTo_Sigma-}
+\langle (\psi\otimes\varphi^*)_0,\eta_2\varphi\rangle_x=0,
+\end{equation}
+and
+[FLAG: This is incomplete: should be expressed without $\delta\sigma_0$.]
+\begin{equation}
+\langle \sR(\delta\sigma_-) (\varphi\otimes\psi^*)_0 \varphi,\eta_2\psi\rangle_x=0\quad\text{for all $\delta\sigma_-$}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+
+\end{proof}
+
+
+
+\begin{lem}
+\label{lem:OrthogonTo_varphi}
+Let $x\in X_{(\varphi,\psi)}^{(2)}$ and let $(\eta_1,\eta_2,0)$ satisfy \eqref{eq:Orthog_To_PU(2)Lineariz}.
+Then
+[FLAG: Signs of the second two terms need to be checked]
+\begin{equation}
+\label{eq:OrthogonTo_varphi}
+a(\varphi,\tau_0,r)\eta_1\varphi
+-\frac{1}{2}\bar\tau_-\eta_2^\dagger \psi-\frac{1}{2}\sR(\sigma_-)^\dagger\eta_2\psi=0,
+\end{equation}
+where 
+\[
+a(\varphi,x)
+=
+-\ii\tau_0+\ii 2 r T(|\varphi|^2).
+\]
+\end{lem}
+
+\begin{proof}
+We compute:
+\begin{align*}
+&( D\sF_\bA(\delta\varphi),(\eta_1,\eta_2,0)_{L^2}
+\\
+&\quad=
+(D\sP_\varphi^{1,1}(\delta\varphi),\eta_1)_{L^2}
++
+(-\frac{1}{2}\tau_-(\psi\otimes (\delta\varphi)^*)_0 -\frac{1}{2}\sR(\si_-)(\delta\varphi\otimes\psi^*)_0,\eta_2)_{L^2}
+\\
+&\quad=
+(
+\ii\left( -\frac{1}{2}\tau_0+ r T(|\varphi|^2)\right)
+\left((\varphi\otimes(\delta\varphi^*)_0+((\delta\varphi)\otimes\varphi^*)_0\right),\eta_1)_{L^2}
+\\
+&\qquad
+-
+2 rT'(|\varphi|^2)\Real(\varphi,\delta\varphi) ((\varphi\otimes\varphi^*)_0 ,\ii  \eta_1)_{L^2}
+\\
+&\qquad
++
+(-\frac{1}{2}\tau_-(\psi\otimes (\delta\varphi)^*)_0 -\frac{1}{2}\sR(\si_-)(\delta\varphi\otimes\psi^*)_0,\eta_2)_{L^2},
+\end{align*}
+which we record as
+\begin{equation}
+\label{eq:VarphiVariationOrthog1}
+\begin{aligned}
+&( D\sF_\bA(\delta\varphi),(\eta_1,\eta_2,0)_{L^2}
+\\
+&\quad=
+(
+\ii\left( -\frac{1}{2}\tau_0+ r T(|\varphi|^2)\right)
+\left((\varphi\otimes(\delta\varphi^*)_0+((\delta\varphi)\otimes\varphi^*)_0\right),\eta_1)_{L^2}
+\\
+&\qquad
+-
+2 rT'(|\varphi|^2)\Real(\varphi,\delta\varphi) ((\varphi\otimes\varphi^*)_0 ,\ii  \eta_1)_{L^2}
+\\
+&\qquad
++
+(-\frac{1}{2}\tau_-(\psi\otimes (\delta\varphi)^*)_0 -\frac{1}{2}\sR(\si_-)(\delta\varphi\otimes\psi^*)_0,\eta_2)_{L^2}.
+\end{aligned}
+\end{equation}
+By \eqref{eq:Pointwise_delta_tau0}, the second term in \eqref{eq:VarphiVariationOrthog1},
+\[
+2 rT'(|\varphi|^2)\Real(\varphi,\delta\varphi) ((\varphi\otimes\varphi^*)_0 ,\ii  \eta_1)_{L^2},
+\]
+vanishes.
+We then compute the remaining individual terms on the right-hand-side of \eqref{eq:VarphiVariationOrthog1} beginning with the first term:
+\begin{align*}
+(
+&\ii\left( -\frac{1}{2}\tau_0+ r T(|\varphi|^2)\right)
+\left(\star(\varphi\otimes(\delta\varphi^*)_0+\star((\delta\varphi)\otimes\varphi^*)_0\right),\eta_1)_{L^2}
+\\
+&\quad
+=
+( -\frac{1}{2}\tau_0+ r T(|\varphi|^2))
+\left(\star(\varphi\otimes(\delta\varphi^*)_0+\star((\delta\varphi)\otimes\varphi^*)_0\right),-\ii\eta_1)_{L^2}
+\\
+&\quad
+=
+2( -\frac{1}{2}\tau_0+ r T(|\varphi|^2))
+(\star(\delta\varphi)\otimes\varphi^*)_0,-\ii\eta_1)_{L^2}
+\quad\text{(because $\ii\eta_1$ is Hermitian)}
+\\
+&\quad
+=
+2( -\frac{1}{2}\tau_0+ r T(|\varphi|^2))
+(\delta\varphi,-\ii\eta_1\varphi)_{L^2}
+\quad\text{(by \eqref{eq:QuadraticForm_MatrixNorm_Equality(0,2)})}
+\end{align*}
+Next, we compute the third term:
+\begin{align*}
+&
+(-\frac{1}{2}\tau_-(\psi\otimes (\delta\varphi)^*)_0 -\frac{1}{2}\sR(\si_-)(\delta\varphi\otimes\psi^*)_0,\eta_2)_{L^2}
+\\
+&\quad
+=
+-\frac{1}{2}\tau_- (((\delta\varphi)\otimes \psi^*)_0,\eta_2^\dagger)_{L^2}
+-\frac{1}{2}\sR(\sigma_-)((\delta\varphi)\otimes \psi^*)_0,\eta_2)_{L^2}
+\\
+&\quad
+=
+-\frac{1}{2}(\delta\varphi,\bar\tau_- \eta_2^\dagger\psi +\sR(\sigma_-)^\dagger\eta_2\psi)_{L^2}
+\quad\text{(by \eqref{eq:QuadraticForm_MatrixNorm_Equality}).}
+\end{align*}
+Substituting these expressions into \eqref{eq:VarphiVariationOrthog1} gives \eqref{eq:OrthogonTo_varphi}.
+\end{proof}
+
+\begin{lem}
+\label{lem:OrthogonTo_psi}
+Let $x\in X_{(\varphi,\psi)}^{(2)}$ and let $(\eta_1,\eta_2,0)$ satisfy \eqref{eq:Orthog_To_PU(2)Lineariz}.
+Then
+[FLAG: Signs of the second two terms need to be checked]
+\begin{equation}
+\label{eq:OrthogonTo_psi}
+b(\psi,\tau_1,r)\eta_1
+-\frac{1}{2}\bar\tau_-\eta_2\varphi-\frac{1}{2}\sR(\si_-)^\dagger\eta_2^\dagger\varphi=0,
+\end{equation}
+where 
+\[
+b(\psi,\tau_1,r)
+=
+ \tau_2+ 2r T(|\psi|^2).
+\]
+\end{lem}
+
+\begin{proof}
+The computation is similar to that in Lemma \ref{lem:OrthogonTo_varphi}.
+Using \eqref{eq:LinearizationOfPerturbedPU2MonopoleMap_psi} and \eqref{eq:Lineariz(1,1)psi_terms},
+we compute:
+\begin{align*}
+&( D\sF_\bA(\delta\psi),(\eta_1,\eta_2,0))_{L^2}
+\\
+&\quad=
+(D\sQ_\psi^{1,1}(\delta\psi),\eta_1)_{L^2}
++
+(-\frac{1}{2}\tau_-((\delta\psi)\otimes \varphi^*)_0 -\frac{1}{2}\sR(\si_-)(\varphi\otimes(\delta\psi^*)_0,\eta_2)_{L^2}
+\\
+&\quad=
+\left(\frac{1}{2} \tau_2+ r T(|\psi|^2)\right)
+\left( 
+\star (\ii\psi\otimes (\delta\psi^*))_0 + \ii \star((\delta\psi)\otimes \psi^*)_0,\eta_1
+ \right)_{L^2}
+\\
+&\qquad
+ + 2 r T'(|\psi|^2)\Re(\psi,\delta\psi)
+\left(\ii\star (\psi\otimes\psi^*)_0,\eta_1\right)_{L^2}
+\\
+&\qquad
++
+(-\frac{1}{2}\tau_-((\delta\psi)\otimes \varphi^*)_0 -\frac{1}{2}\sR(\si_-)(\varphi\otimes(\delta\psi^*)_0,\eta_2)_{L^2}
+\end{align*}
+By \eqref{eq:Pointwise_delta_tau0}, the second term,
+\[
+2 r T'(|\psi|^2)\Re(\psi,\delta\psi)
+\left(\ii \star (\psi\otimes\psi^*)_0,\eta_1\right)_{L^2},
+\]
+vanishes.  Using \eqref{eq:QuadraticForm_MatrixNorm_Equality} and the fact that $\ii\eta_1$ is Hermitian, we rewrite the first term as
+\begin{align*}
+&
+\left(\frac{1}{2} \tau_2+ r T(|\psi|^2)\right)
+\left( 
+\star (\psi\otimes (\delta\psi^*))_0 + \star((\delta\psi)\otimes \psi^*)_0,-\ii\eta_1
+ \right)_{L^2}
+\\
+&\quad =
+2\left(\frac{1}{2} \tau_2+ r T(|\psi|^2)\right)
+\left(
+\delta\psi,-\ii\eta_1\psi  \right)_{L^2}.
+\end{align*}
+Using \eqref{eq:QuadraticForm_MatrixNorm_Equality}, we rewrite the third term as
+\begin{align*}
+&
+\left(-\frac{1}{2}\tau_-((\delta\psi)\otimes \varphi^*)_0 -\frac{1}{2}\sR(\si_-)(\varphi\otimes(\delta\psi^*)_0,\eta_2\right)_{L^2}
+\\
+&\quad
+=
+\left(-\frac{1}{2}\tau_-((\delta\psi)\otimes \varphi^*)_0  ,\eta_2\right)_{L^2}
++
+\left( -\frac{1}{2}\sR(\si_-)((\delta\psi)\otimes \varphi^*)_0,\eta_2^\dagger \right)_{L^2}
+\\
+&\quad
+=
+\left(\delta\psi ,-\frac{1}{2}\bar\tau_-\eta_2\varphi\right)_{L^2}
++
+\left(  \delta\psi ,-\frac{1}{2}\sR(\si_-)^\dagger\eta_2^\dagger\varphi \right)_{L^2}
+\\
+&\quad
+=
+\left(\delta\psi,-\frac{1}{2}\bar\tau_-\eta_2\varphi-\frac{1}{2}\sR(\si_-)^\dagger\eta_2^\dagger\varphi\right)_{L^2}
+\end{align*}
+Combining these results gives \eqref{eq:OrthogonTo_psi}.
+\end{proof}
+
+Summarizing, if $x\in X_{\varphi,\psi}^2$ and $(\eta_1,\eta_2,\eta_3)$ satisfy \eqref{eq:Orthog_To_PU(2)Lineariz},
+then
+\begin{subequations}
+\label{eq:PointwiseEqualities}
+\begin{align}
+\eta_3(x)&=0,
+\\
+\label{eq:PointwiseEqualities_tau0}
+\langle \varphi,i\eta_1\varphi\rangle_{E|_x}&=0
+\\
+\label{eq:PointwiseEqualities_tau2}
+\langle \star (\psi\otimes\psi^*)_0,i\eta_1\rangle_{\su(E)|_x}&=0
+\\
+\label{eq:PointwiseEqualities_tau-}
+\langle \psi,\tau_0 \eta_2\varphi\rangle_x&=0,
+\\
+\label{eq:PointwiseEqualities_sigma-}
+\langle \varphi,\sR(\si_0)^\dagger\eta_2\psi\rangle_x&=0,
+\\
+\label{eq:PointwiseEqualities_varphi}
+2a(\varphi,\tau_0,r)\eta_1\varphi-\bar\tau_-\eta_2^\dagger \psi-\sR(\sigma_-)^\dagger\eta_2\psi&=0,
+\\
+\label{eq:PointwiseEqualities_psi}
+2b(\psi,\tau_1,r)\eta_1\psi
+-\bar\tau_-\eta_2\varphi-\sR(\si_-)^\dagger\eta_2^\dagger\varphi&=0.
+\end{align}
+\end{subequations}
+Next, we write the system of equations \eqref{eq:PointwiseEqualities} in local coordinates.
+Fix an orthonormal basis $\{e_1,e_2\}$ of $E_x$ such that $\varphi(x)=p e_1$ where $p=|\varphi(x)|$.
+Fix a complex unit-length element $\nu\in \Lambda^{2,0}X_x$.
+By replacing $\nu$ with $-\nu$ and $e_2$ with $-e_2$ if necessary, we can write
+\begin{equation}
+\label{eq:psi_LocalTriv}
+\psi=\nu\otimes q(c e_1+s e_2)
+\end{equation}
+where $q=|\psi|>0$, $c,s\ge 0$ and $c^2+s^2=1$.  With respect to the basis $\{e_1,e_2\}$ of $E_x$, we write
+\begin{equation}
+\label{eq:eta_i_LocalTriv}
+\eta_1(x)=\begin{pmatrix} x & w \\ -\bar w & -x\end{pmatrix},\quad
+\eta_2(x)=\nu\otimes \begin{pmatrix} z & y_1 \\ y_2 & -z \end{pmatrix}
+\end{equation}
+with $x\in\RR$, $w,z,y_1,y_2\in\CC$.
+
+From \eqref{eq:PointwiseEqualities_tau0} and \eqref{eq:PointwiseEqualities_tau2}, we have 
+\[
+x=0,\quad\text{and}\quad cs\Real(w)=0.
+\]
+As $s>0$, we can rewrite the preceding equalities as
+\begin{equation}
+\label{eq:eta1Constraints}
+x=0,\quad\text{and}\quad c\Real(w)=0.
+\end{equation}
+Noting that
+\[
+(\varphi\otimes\psi^*)_0
+=
+pq
+\begin{pmatrix}
+c/2 & s \\ 0 & -c/2
+\end{pmatrix}
+\otimes \bar\nu
+\quad\text{and}\quad
+(\psi\otimes\varphi^*)_0
+=
+pq
+\begin{pmatrix}
+c/2 & 0 \\ s & -c/2
+\end{pmatrix}
+\otimes \nu.
+\]
+From  \eqref{eq:PointwiseEqualities_tau-} and \eqref{eq:PointwiseEqualities_sigma-}, we have
+\begin{align*}
+0&=
+pq
+\tr
+\begin{pmatrix} c/2 & 0 \\ s & -c/2 \end{pmatrix}
+\begin{pmatrix} z & y_1 \\ y_2 & -z \end{pmatrix}
+=
+pq(cz + s y_1)
+\\
+0&=
+pq
+\tr
+\begin{pmatrix} c/2 & s \\ 0 & -c/2 \end{pmatrix}
+\begin{pmatrix} z & y_1 \\ y_2 & -z \end{pmatrix}
+=
+pq(cz + s y_2).
+\end{align*}
+The equality\eqref{eq:PointwiseEqualities_varphi} gives
+\[
+0
+=
+2a\eta_1\psi - \tau_- \eta_2^\dagger \psi - \sigma_- \eta_2 \psi =
+\begin{pmatrix}
+2apx - q\left[\tau\,(c\bar z + s\bar y_2) + \sigma\,(cz + sy_1)\right] \\[2mm]
+-2ap\bar w - q\left[\tau\,(c\bar y_1 - s\bar z) + \sigma\,(cy_2 - sz)\right]
+\end{pmatrix}
+\]
+while the equality \eqref{eq:PointwiseEqualities_psi} gives
+\[
+0
+=
+2b\eta_1\psi - \bar\tau_- \eta_2 \varphi - \sigma_- \eta_2^\dagger \varphi =
+\begin{pmatrix}
+2bq\,(cx + sw) - p\,(\bar\tau_- z + \bar\sigma_- \bar z) \\[2mm]
+-2bq\,(c\bar w + sx) - p\,(\bar\tau_- y_2 + \bar\sigma_- \bar y_1)
+\end{pmatrix}
+\]
+
+
+We define
+\begin{equation}
+h(\varphi,\psi,\tau_0,\tau_1,r):=
+a(\varphi,\tau_0,r)|\varphi|^2
++
+b(\psi,\tau_1,r)\|psi|^2.
+\end{equation}
+We then want to show that if $x\in X_{\varphi,\psi}^{(2)}$ and $h(\varphi,\psi,\tau_0,\tau_1,r)$ does not vanish at $x$, then we get $\eta_1(x)=0$ and $\eta_2(x)=0$ from the equalities above.'
+
+Can we then get the map
+\[
+(\varphi,\psi)\mapsto h(\varphi,\psi,\tau_0,\tau_1,r)\in C^0(X;\RR),
+\]
+to avoid the zero function for $(\tau_0,\tau_1)$ in a generic set?  Then the complement of the zero locus of $h(\varphi,\psi,\tau_0,\tau_1,r)$ will
+be open and its intersection with $x\in X_{\varphi,\psi}^{(2)}$ would be open giving the desired transversality result.
+
+\bibliography{master}
+%\bibliography{/Users/lenesst/Dropbox/LATEX/Bibinputs/master,/Users/lenesst/Dropbox/LaTeX/Bibinputs/mfpde}
+%\bibliography{/Users/tglen/Dropbox/LATEX/Bibinputs/master,/Users/tglen/Dropbox/LaTeX/Bibinputs/mfpde}
+%\bibliography{/Users/pfeehan/Dropbox/LATEX/Bibinputs/master,/Users/pfeehan/Dropbox/LATEX/Bibinputs/mfpde}
+%\bibliographystyle{amsplain-nodash}
+%\bibliography{/Users/17862/Dropbox/LATEX/Bibinputs/master,/Users/17862/Dropbox/LaTeX/Bibinputs/mfpde}
+\bibliographystyle{amsplain}
+
+\end{document}
